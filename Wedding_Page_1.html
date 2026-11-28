@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>RahulKumar & ManishaKumari | The Wedding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --background: #e3ebe1;
+        --ink: #25382d;
+        --sage-ink: #425b4a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        font-family: Montserrat, sans-serif;
+      }
+
+      main {
+        --screen-padding: clamp(8px, 2.5vmin, 24px);
+        --paging-height: 32px;
+        height: 100dvh;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: var(--screen-padding);
+        background: radial-gradient(ellipse at 50% 40%, #fffdf8 0, #f0f3eb 48%, var(--background) 85%);
+      }
+
+      .content {
+        position: relative;
+        text-align: center;
+        width: min(100%, 570px, calc((100dvh - 2 * var(--screen-padding) - var(--paging-height)) * 2 / 3));
+        container-type: inline-size;
+      }
+
+      .book {
+        position: relative;
+        perspective: 1600px;
+        touch-action: pan-y pinch-zoom;
+      }
+
+      .book-page {
+        height: 150cqw;
+        border: 1px solid #8a97754d;
+        box-shadow: inset 11px 0 20px -16px #5f4d37, 0 12px 32px #3543311a;
+      }
+
+      .book-page[hidden] {
+        display: none;
+      }
+
+      .intro {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 25cqw 10cqw 43cqw;
+        background: #f8f5ea;
+      }
+
+      .cover-art {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        background: url("wedding-cover.jpg") center / 100% 100% no-repeat;
+      }
+
+      .cover-art::before,
+      .cover-art::after,
+      .garden-bush {
+        position: absolute;
+        inset: 0;
+        background: inherit;
+      }
+
+      .cover-art::before,
+      .cover-art::after,
+      .garden-bush {
+        transform-origin: var(--corner);
+        animation: corner-sway 5.6s ease-in-out infinite;
+      }
+
+      .cover-art::before,
+      .cover-art::after {
+        content: '';
+        mask-image: radial-gradient(ellipse 46% 40% at var(--corner), #000 72%, transparent);
+      }
+
+      .cover-art::before {
+        --corner: top left;
+        --sway-angle: 2deg;
+      }
+
+      .cover-art::after {
+        --corner: top right;
+        --sway-angle: -1.85deg;
+        animation-delay: -2.1s;
+        animation-duration: 6.4s;
+      }
+
+      .garden-bush {
+        --corner: bottom left;
+        --sway-angle: -2deg;
+        mask-image: radial-gradient(ellipse 38% 25% at var(--corner), #000 56%, transparent);
+        animation-duration: 4.5s;
+      }
+
+      .garden-bush:last-child {
+        --corner: bottom right;
+        --sway-angle: 1.8deg;
+        animation-delay: -1.7s;
+        animation-duration: 5.2s;
+      }
+
+      @keyframes corner-sway {
+        0%, 100% {
+          transform: rotate(0);
+        }
+        50% {
+          transform: rotate(var(--sway-angle));
+        }
+      }
+
+      .intro .eyebrow {
+        font-size: min(2.55cqw, 14px);
+        letter-spacing: .13em;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .untyped {
+        opacity: 0;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: .35em;
+        text-transform: uppercase;
+        color: var(--sage-ink);
+      }
+
+      h1 {
+        font: italic 500 min(10cqw, 60px)/.98 'Cormorant Garamond', Georgia, serif;
+        margin: 4cqw 0;
+        color: #85434b;
+        letter-spacing: -.035em;
+      }
+
+      h1 i {
+        display: block;
+        font-size: .62em;
+        color: #85434b;
+        margin: 1.3cqw 0;
+      }
+
+      .date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: min(3cqw, 15px);
+        margin: 0 0 2.4cqw;
+        font-size: min(2.7cqw, 15px);
+        letter-spacing: .18em;
+      }
+
+      .date:before, .date:after {
+        content: '';
+        width: min(7cqw, 35px);
+        height: 1px;
+        background: #748a7770;
+      }
+
+      .details {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: 6cqw 8cqw;
+        background: linear-gradient(95deg, #eee6d4, #fffaf0 12%, #f7f1e3);
+        font: 500 min(4.5cqw, 22px) / 1.22 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .details::before {
+        content: '';
+        position: absolute;
+        inset: 3cqw;
+        border: 1px solid #89967b70;
+        box-shadow: inset 0 0 0 3px #fffaf099;
+        pointer-events: none;
+      }
+
+      .details h2 {
+        margin: 0 0 5cqw;
+        color: var(--sage-ink);
+        font: 500 min(2.7cqw, 13px) / 1.5 Montserrat, sans-serif;
+        letter-spacing: .16em;
+      }
+
+      .details h3 {
+        margin: 0 0 1.6cqw;
+        color: #85434b;
+        font: italic 500 min(7.2cqw, 38px) / .97 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .details p {
+        margin: 0;
+      }
+
+      .details .family-join {
+        margin: 2.8cqw 0;
+        color: #85434b;
+        font: italic 500 min(6cqw, 30px) / 1 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .details .invitation-message {
+        max-width: 33ch;
+        margin: 4.5cqw auto 0;
+        font-style: italic;
+        line-height: 1.3;
+      }
+
+      .page-count {
+        margin: 0;
+        padding-top: 10px;
+        color: var(--sage-ink);
+        font-size: 12px;
+        line-height: 22px;
+      }
+
+      .save-date h3 {
+        margin: 2cqw 0 3cqw;
+        font-size: min(8cqw, 43px);
+      }
+
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2cqw;
+        margin: 6cqw 0;
+      }
+
+      .countdown div {
+        padding: 2cqw 1cqw;
+        border-block: 1px solid #89967b70;
+      }
+
+      .countdown dt,
+      .calendar-link {
+        font: 500 min(3cqw, 14px) / 1.4 Montserrat, sans-serif;
+      }
+
+      .countdown dd {
+        margin: 0;
+        color: #85434b;
+        font-size: min(7cqw, 36px);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .calendar-link {
+        display: inline-block;
+        padding: 2cqw 4cqw;
+        border: 1px solid #89967b;
+        border-radius: 999px;
+        background: #e5ebdc;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .calendar-link:hover {
+        background: #d8e3d1;
+      }
+
+      .calendar-link:focus-visible {
+        outline: 2px solid #85434b;
+        outline-offset: 3px;
+      }
+
+      .page-corner {
+        position: absolute;
+        inset: auto 0 0 auto;
+        z-index: 1;
+        display: grid;
+        place-items: end;
+        width: 48px;
+        height: 48px;
+        padding: 0 5px 2px;
+        border: 0;
+        background: linear-gradient(135deg, transparent 49%, #fffaf0 50%, #ddccb1);
+        color: var(--ink);
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .page-corner[data-direction="-1"] {
+        inset: auto auto 0 0;
+        place-items: end start;
+        background: linear-gradient(225deg, transparent 49%, #fffaf0 50%, #ddccb1);
+      }
+
+      .page-corner[aria-disabled="true"] {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .page-corner:focus-visible {
+        outline: 2px solid #85434b;
+        outline-offset: 3px;
+      }
+
+      .turn-out {
+        animation: turn-out .3s ease-in both;
+      }
+
+      .turn-in {
+        animation: turn-in .36s ease-out both;
+      }
+
+      .turn-out, .turn-in {
+        transform-origin: var(--page-hinge);
+      }
+
+      @keyframes turn-out {
+        to {
+          transform: rotateY(var(--page-angle));
+          filter: brightness(.8);
+        }
+      }
+
+      @keyframes turn-in {
+        from {
+          transform: rotateY(var(--page-angle));
+          filter: brightness(.8);
+        }
+      }
+
+      .spark {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #798e8266;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #798e8266;
+        animation: float var(--t) infinite ease-in-out;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          opacity: .15;
+          transform: translateY(15px);
+        }
+        50% {
+          opacity: .9;
+          transform: translateY(-25px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation: none !important;
+        }
+
+        .untyped {
+          opacity: 1;
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <main id="stage">
+      <div class="content">
+        <div class="book" id="wedding-book">
+          <section class="book-page intro" aria-label="Wedding cover">
+            <div class="cover-art" aria-hidden="true">
+              <span class="garden-bush"></span>
+              <span class="garden-bush"></span>
+            </div>
+            <div class="eyebrow">The Beginning of Our Forever</div>
+            <h1>Rahul Kumar<i>&amp;</i>Manisha Kumari</h1>
+            <div class="date">02 · 03 · 2027</div>
+            <p class="eyebrow">Sheoganj · Rajasthan</p>
+          </section>
+          <section class="book-page details" aria-labelledby="details-title" hidden>
+            <div>
+              <h2 id="details-title">TOGETHER WITH THEIR FAMILIES</h2>
+              <h3>Rahulkumar<br>Kamlesh Dave</h3>
+              <p>Son of<br>Kamlesh Dharamdutt Dave<br>&amp; Kanchan Kamlesh Dave</p>
+              <p class="family-join">&amp;</p>
+              <h3>Manishakumari<br>Manohar Joshi</h3>
+              <p>Daughter of<br>Manohar Joshi<br>&amp; Ushadevi Joshi</p>
+              <p class="invitation-message">
+                With the blessings of our elders and the love of our families, we joyfully invite you to celebrate the beginning of our beautiful journey together.<br>
+                Your presence and blessings will make our special day even more memorable.
+              </p>
+            </div>
+          </section>
+          <section class="book-page details save-date" aria-labelledby="save-date-title" hidden>
+            <div>
+              <h2 id="save-date-title">Save the Date</h2>
+              <h3>Tuesday, 2 March 2027</h3>
+              <p>Wedding Muhurat · <time datetime="2027-03-02T06:30:00+05:30">6:30 AM IST</time></p>
+              <p>Sheoganj, Rajasthan</p>
+              <dl class="countdown" aria-label="Time until the wedding muhurat">
+                <div><dt>Days</dt><dd id="countdown-days">00</dd></div>
+                <div><dt>Hours</dt><dd id="countdown-hours">00</dd></div>
+                <div><dt>Minutes</dt><dd id="countdown-minutes">00</dd></div>
+                <div><dt>Seconds</dt><dd id="countdown-seconds">00</dd></div>
+              </dl>
+              <a class="calendar-link" id="wedding-calendar" download="rahul-manisha-wedding.ics">Add to Calendar</a>
+            </div>
+          </section>
+          <!-- Add more hidden .book-page sections here to extend the book. -->
+          <button class="page-corner" id="page-corner" type="button" aria-controls="wedding-book" aria-disabled="true"></button>
+        </div>
+        <p class="page-count" id="page-count" aria-live="polite"></p>
+      </div>
+    </main>
+    <script>
+      const stage = document.getElementById('stage');
+      const book = document.getElementById('wedding-book');
+      const pages = Array.from(book.querySelectorAll('.book-page'));
+      const pageCount = document.getElementById('page-count');
+      const pageCorner = document.getElementById('page-corner');
+      let currentPage = 0;
+      let turning = false;
+      let touchStart = null;
+
+      function updatePageControls() {
+        pageCount.textContent = `Page ${currentPage + 1} of ${pages.length}`;
+        const isLastPage = currentPage === pages.length - 1;
+        pageCorner.dataset.direction = isLastPage ? '-1' : '1';
+        pageCorner.textContent = isLastPage ? '←' : '→';
+        pageCorner.setAttribute('aria-label', isLastPage ? 'Turn to previous page' : 'Turn to next page');
+        pageCorner.setAttribute('aria-disabled', String(turning || pages.length < 2));
+      }
+
+      async function animatePage(page, className) {
+        page.classList.add(className);
+        await Promise.allSettled(page.getAnimations().map(animation => animation.finished));
+        page.classList.remove(className);
+      }
+
+      async function turnPage(direction) {
+        const target = currentPage + direction;
+        if (turning || target < 0 || target >= pages.length) return;
+
+        turning = true;
+        updatePageControls();
+        book.style.setProperty('--page-hinge', direction > 0 ? 'left center' : 'right center');
+        book.style.setProperty('--page-angle', direction > 0 ? '-83deg' : '83deg');
+
+        await animatePage(pages[currentPage], 'turn-out');
+        pages[currentPage].hidden = true;
+        currentPage = target;
+        pages[currentPage].hidden = false;
+        await animatePage(pages[currentPage], 'turn-in');
+
+        turning = false;
+        updatePageControls();
+      }
+
+      updatePageControls();
+      pageCorner.onclick = () => turnPage(Number(pageCorner.dataset.direction));
+      document.addEventListener('keydown', event => {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.target.isContentEditable || event.target.closest?.('input, textarea, select, [role="slider"]')) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        turnPage(event.key === 'ArrowLeft' ? -1 : 1);
+      });
+
+      book.addEventListener('touchstart', event => {
+        touchStart = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+
+      book.addEventListener('touchend', event => {
+        const start = touchStart;
+        touchStart = null;
+        if (!start || event.touches.length) return;
+
+        const end = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
+        if (!end) return;
+
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) < 45 || Math.abs(horizontal) < 1.4 * Math.abs(vertical)) return;
+        turnPage(horizontal < 0 ? 1 : -1);
+      }, { passive: true });
+
+      book.addEventListener('touchcancel', () => { touchStart = null; });
+
+      const weddingTime = new Date(document.querySelector('.save-date time').dateTime);
+      const countdownUnits = ['days', 'hours', 'minutes', 'seconds'];
+      const countdownFields = countdownUnits.map(unit => document.getElementById(`countdown-${unit}`));
+
+      function updateCountdown() {
+        const seconds = Math.max(0, Math.ceil((weddingTime.getTime() - Date.now()) / 1000));
+        const values = [
+          Math.floor(seconds / 86400),
+          Math.floor(seconds / 3600) % 24,
+          Math.floor(seconds / 60) % 60,
+          seconds % 60
+        ];
+        countdownFields.forEach((field, index) => {
+          field.textContent = String(values[index]).padStart(2, '0');
+        });
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      function calendarTimestamp(date) {
+        return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      }
+
+      const calendarEvent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Rahul and Manisha//Wedding Invitation//EN',
+        'BEGIN:VEVENT',
+        'UID:rahul-manisha-wedding-20270302',
+        'DTSTAMP:' + calendarTimestamp(new Date()),
+        'DTSTART:' + calendarTimestamp(weddingTime),
+        'SUMMARY:Rahul Kumar and Manisha Kumari Wedding Muhurat',
+        'LOCATION:Sheoganj\\, Rajasthan',
+        'END:VEVENT',
+        'END:VCALENDAR',
+        ''
+      ].join('\r\n');
+      document.getElementById('wedding-calendar').href =
+        'data:text/calendar;charset=utf-8,' + encodeURIComponent(calendarEvent);
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const letterDelay = 75;
+        let elapsed = 0;
+        const textRuns = [];
+
+        for (const line of document.querySelectorAll('.intro .eyebrow, .intro h1, .intro .date')) {
+          const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+          const nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+
+          for (const node of nodes) {
+            const letters = Array.from(node.data);
+            const remainder = document.createElement('span');
+            remainder.className = 'untyped';
+            remainder.textContent = node.data;
+            node.data = '';
+            node.after(remainder);
+            textRuns.push({ node, remainder, letters, start: elapsed });
+            elapsed += letters.length * letterDelay;
+          }
+
+          elapsed += 120;
+        }
+
+        const start = performance.now();
+
+        function typeAnnouncement(now) {
+          for (const { node, remainder, letters, start: offset } of textRuns) {
+            const count = Math.max(0, Math.floor((now - start - offset) / letterDelay));
+            if (count <= node.length || !remainder.isConnected) continue;
+            node.data = letters.slice(0, count).join('');
+            remainder.textContent = letters.slice(count).join('');
+            if (count >= letters.length) remainder.remove();
+          }
+
+          if (now - start < elapsed) requestAnimationFrame(typeAnnouncement);
+        }
+
+        requestAnimationFrame(typeAnnouncement);
+      }
+
+      for (let i = 0; i < 36; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.setAttribute('aria-hidden', 'true');
+        spark.style.left = Math.random() * 100 + '%';
+        spark.style.top = Math.random() * 100 + '%';
+        spark.style.setProperty('--t', 4 + Math.random() * 5 + 's');
+        spark.style.animationDelay = -Math.random() * 8 + 's';
+        stage.prepend(spark);
+      }
+    </script>
+  </body>
+</html>
