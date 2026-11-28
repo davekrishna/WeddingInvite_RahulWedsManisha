@@ -74,7 +74,7 @@
         z-index: -1;
         overflow: hidden;
         pointer-events: none;
-        background: url("wedding-cover.jpg") center / 100% 100% no-repeat;
+        background: url("images/wedding-cover.jpg") center / 100% 100% no-repeat;
       }
 
       .cover-art::before,
@@ -238,33 +238,340 @@
         line-height: 22px;
       }
 
+      .rituals {
+        padding: 5cqw 6.5cqw 7cqw;
+      }
+
+      .rituals::before {
+        inset: 2.5cqw;
+      }
+
+      .rituals > div {
+        width: 100%;
+      }
+
+      .ritual-index-header {
+        margin-bottom: 3cqw;
+      }
+
+      .ritual-index-header h2 {
+        margin-bottom: 2cqw;
+        text-transform: none;
+        letter-spacing: .2em;
+      }
+
+      .ritual-index-header h3 {
+        margin: 0;
+        font-size: min(8.6cqw, 49px);
+      }
+
+      .ritual-heart-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.6cqw;
+        margin: 1.3cqw 0;
+        color: #a3895b;
+        font: min(4.2cqw, 22px) / 1 Georgia, serif;
+      }
+
+      .ritual-heart-divider::before,
+      .ritual-heart-divider::after {
+        content: '';
+        width: 12cqw;
+        border-top: 1px solid currentColor;
+      }
+
+      .ritual-index-header p {
+        color: #705f4d;
+        font-size: min(4.1cqw, 23px);
+        font-style: italic;
+      }
+
+      .ritual-index-header .ritual-index-hint {
+        margin-top: 1.2cqw;
+        color: var(--sage-ink);
+        font: 500 min(2.7cqw, 13px) / 1.4 Montserrat, sans-serif;
+      }
+
+      .ritual-timeline {
+        position: relative;
+        display: grid;
+        gap: 1.2cqw;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .ritual-timeline::before {
+        content: '';
+        position: absolute;
+        inset: 5% auto 5% 50%;
+        border-left: 1px solid #a3895b;
+      }
+
+      .ritual-timeline li {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        column-gap: 6.2cqw;
+      }
+
+      .ritual-timeline li::before {
+        content: '♥' / '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        color: #a3895b;
+        background: #fffaf0;
+        font: min(2.8cqw, 14px) / 1 Georgia, serif;
+      }
+
+      .ritual-card {
+        position: relative;
+        display: grid;
+        gap: .9cqw;
+        align-content: center;
+        min-height: 11.4cqw;
+        padding: 1.1cqw 1cqw;
+        border: 1px solid #c8b28c;
+        border-radius: min(2cqw, 12px);
+        background: #f1e6d2;
+        color: #723b47;
+        font: 500 min(4.8cqw, 27px) / 1 'Cormorant Garamond', Georgia, serif;
+        cursor: pointer;
+      }
+
+      .ritual-card::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        width: 3.1cqw;
+        border-top: 1px solid #a3895b;
+      }
+
+      .ritual-timeline li:nth-child(even) .ritual-card {
+        grid-column: 2;
+        grid-row: 1;
+        background: #efdfd8;
+      }
+
+      .ritual-timeline li:nth-child(even) .ritual-card::after {
+        right: 100%;
+        left: auto;
+      }
+
+      .ritual-date {
+        color: #51473b;
+        font: 500 min(2.8cqw, 15px) / 1.25 Montserrat, sans-serif;
+      }
+
+      .ritual-icon {
+        justify-self: center;
+        width: min(30cqw, 150px);
+        height: 11.4cqw;
+        object-fit: contain;
+      }
+
+      .ritual-timeline li:not(.ritual-featured) .ritual-icon {
+        transform: scale(1.34);
+      }
+
+      .ritual-featured .ritual-card {
+        min-height: 16cqw;
+        border-color: #a3895b;
+        box-shadow: inset 0 0 0 2px #f1e6d2, inset 0 0 0 3px #c8b28c;
+        font-size: min(5.5cqw, 31px);
+        font-weight: 700;
+      }
+
+      .ritual-featured .ritual-icon {
+        width: min(38cqw, 205px);
+        height: 17cqw;
+      }
+
+      .rituals .ritual-closing {
+        margin-top: 2.5cqw;
+        color: #51473b;
+        font-size: min(3.2cqw, 17px);
+        font-style: italic;
+      }
+
+      .ritual-timeline li:nth-child(even) .ritual-icon {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .ritual-card:hover {
+        border-color: #826638;
+      }
+
+      .ritual-card:focus-visible,
+      .ritual-index-link:focus-visible {
+        outline: 2px solid #85434b;
+        outline-offset: 2px;
+      }
+
+      .ritual-detail {
+        align-items: start;
+        padding-top: max(4cqw, calc(24cqw - 35px));
+        background: var(--ritual-art) center bottom 4cqw / auto 55cqw no-repeat,
+          radial-gradient(ellipse at 50% 48%, #fff8e9, #f8edda 78%, #eee0c7);
+        font-size: min(4.2cqw, 21px);
+        line-height: 1.2;
+      }
+
+      #ganesh-sthapana {
+        background: #f8edda url("images/ganeshSthapanaBackgroundPg.png") center / cover no-repeat;
+      }
+
+      #grah-shanti {
+        background: #f8edda url("images/grahShantiBackgroundPage.png") center / cover no-repeat;
+      }
+
+      #bandoli {
+        background: #f8edda url("images/bandoliBackgroundPage.png") center / cover no-repeat;
+      }
+
+      #baraat-prasthan {
+        background: #f8edda url("images/baraatBackgroundPage.png") center / cover no-repeat;
+      }
+
+      #wedding-and-pheras {
+        background: #f8edda url("images/pherasBackgroundPage.png") center / cover no-repeat;
+      }
+
+      #haldi-milan {
+        background: #f8edda url("images/HaldiBackgroundPage.png") center / cover no-repeat;
+      }
+
+      #preeti-bhoj {
+        background: #f8edda url("images/BhogBakgroundPage.png") center / cover no-repeat;
+      }
+
+      #ganesh-sthapana::before,
+      #grah-shanti::before,
+      #bandoli::before,
+      #baraat-prasthan::before,
+      #wedding-and-pheras::before,
+      #haldi-milan::before,
+      #preeti-bhoj::before {
+        display: none;
+      }
+
+      .ritual-detail h2 {
+        margin-bottom: 2cqw;
+      }
+
+      .ritual-detail h3 {
+        margin-bottom: 1.5cqw;
+        font-size: min(9cqw, 48px);
+      }
+
+      .ritual-detail .ritual-subtitle {
+        color: #705f4d;
+        font-style: italic;
+      }
+
+      .ritual-detail .ritual-description {
+        max-width: 42ch;
+        margin: 1.4cqw auto 2cqw;
+        color: #75634F;
+        font-size: .88em;
+        font-weight: 400;
+        line-height: 1.35;
+      }
+
+      .ritual-detail .ritual-when {
+        margin-bottom: 1.4cqw;
+      }
+
+      .ritual-index-link {
+        margin-top: 1.8cqw;
+        padding: 1.5cqw 4cqw;
+        border: 1px solid #ad9362;
+        border-radius: 999px;
+        background: transparent;
+        color: #75634f;
+        font: italic 500 min(4cqw, 20px) / 1.1 'Cormorant Garamond', Georgia, serif;
+        cursor: pointer;
+      }
+
+      .ritual-index-link:hover {
+        border-color: #826638;
+        color: #5e4a36;
+      }
+
+      .ritual-detail .ritual-event-note {
+        margin-top: 2cqw;
+        font-style: italic;
+      }
+
       .save-date h3 {
         margin: 2cqw 0 3cqw;
         font-size: min(8cqw, 43px);
       }
 
+      .save-date > div {
+        width: 100%;
+      }
+
+      .countdown-panel {
+        margin: 6cqw 0;
+        padding: 3.5cqw 3cqw;
+        border: 1px solid #dfd4c1;
+        border-radius: min(4cqw, 20px);
+        background: #fffdf8;
+      }
+
+      .countdown-panel h4 {
+        margin: 0;
+        color: #826638;
+        font: 500 min(3cqw, 15px) / 1.4 Montserrat, sans-serif;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
       .countdown {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 2cqw;
-        margin: 6cqw 0;
+        gap: 1.5cqw;
+        margin: 3cqw 0;
       }
 
       .countdown div {
-        padding: 2cqw 1cqw;
-        border-block: 1px solid #89967b70;
+        display: grid;
+        gap: 1.2cqw;
+        padding: 2.5cqw .5cqw 2cqw;
+        border-radius: min(2.4cqw, 12px);
+        background: #f5ecde;
       }
 
-      .countdown dt,
+      .countdown dt {
+        color: #615853;
+        font: 500 min(2.7cqw, 13px) / 1.4 Montserrat, sans-serif;
+      }
+
       .calendar-link {
         font: 500 min(3cqw, 14px) / 1.4 Montserrat, sans-serif;
       }
 
       .countdown dd {
+        grid-row: 1;
         margin: 0;
-        color: #85434b;
-        font-size: min(7cqw, 36px);
+        color: #762b3d;
+        font: 500 min(7cqw, 38px) / 1.1 Montserrat, sans-serif;
         font-variant-numeric: tabular-nums;
+      }
+
+      .countdown-panel .countdown-caption {
+        color: #615853;
+        font-size: min(3.8cqw, 19px);
+        font-style: italic;
       }
 
       .calendar-link {
@@ -302,10 +609,14 @@
         cursor: pointer;
       }
 
-      .page-corner[data-direction="-1"] {
+      .page-corner.back {
         inset: auto auto 0 0;
         place-items: end start;
         background: linear-gradient(225deg, transparent 49%, #fffaf0 50%, #ddccb1);
+      }
+
+      .page-corner[hidden] {
+        display: none;
       }
 
       .page-corner[aria-disabled="true"] {
@@ -382,6 +693,7 @@
     <main id="stage">
       <div class="content">
         <div class="book" id="wedding-book">
+          <!-- BEGIN BUILT PAGES -->
           <section class="book-page intro" aria-label="Wedding cover">
             <div class="cover-art" aria-hidden="true">
               <span class="garden-bush"></span>
@@ -412,17 +724,162 @@
               <h3>Tuesday, 2 March 2027</h3>
               <p>Wedding Muhurat · <time datetime="2027-03-02T06:30:00+05:30">6:30 AM IST</time></p>
               <p>Sheoganj, Rajasthan</p>
-              <dl class="countdown" aria-label="Time until the wedding muhurat">
-                <div><dt>Days</dt><dd id="countdown-days">00</dd></div>
-                <div><dt>Hours</dt><dd id="countdown-hours">00</dd></div>
-                <div><dt>Minutes</dt><dd id="countdown-minutes">00</dd></div>
-                <div><dt>Seconds</dt><dd id="countdown-seconds">00</dd></div>
-              </dl>
+              <div class="countdown-panel">
+                <h4 id="countdown-title">Counting Down to Forever</h4>
+                <dl class="countdown" aria-labelledby="countdown-title">
+                  <div><dt>Days</dt><dd id="countdown-days">00</dd></div>
+                  <div><dt>Hours</dt><dd id="countdown-hours">00</dd></div>
+                  <div><dt>Minutes</dt><dd id="countdown-minutes">00</dd></div>
+                  <div><dt>Seconds</dt><dd id="countdown-seconds">00</dd></div>
+                </dl>
+                <p class="countdown-caption">Every moment brings us closer to our forever.</p>
+              </div>
               <a class="calendar-link" id="wedding-calendar" download="rahul-manisha-wedding.ics">Add to Calendar</a>
             </div>
           </section>
-          <!-- Add more hidden .book-page sections here to extend the book. -->
-          <button class="page-corner" id="page-corner" type="button" aria-controls="wedding-book" aria-disabled="true"></button>
+          <section class="book-page details rituals" id="ritual-index" aria-labelledby="rituals-heading" hidden>
+            <div>
+              <header class="ritual-index-header">
+                <h2 id="rituals-heading" tabindex="-1">The Rituals of Forever</h2>
+                <h3>Two Souls, One Journey</h3>
+                <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+                <p>With every ritual, a little closer to forever.</p>
+                <p class="ritual-index-hint">Select a ritual to discover more.</p>
+              </header>
+              <ol class="ritual-timeline">
+                <li>
+                  <button class="ritual-card" type="button" aria-controls="ganesh-sthapana">
+                    Ganesh Sthapana<span class="ritual-date">27 Feb · 6:30 PM</span>
+                  </button>
+                  <img class="ritual-icon" src="images/ganeshSthapanaTimelineIcon.png" alt="" decoding="async">
+                </li>
+                <li>
+                  <button class="ritual-card" type="button" aria-controls="grah-shanti">
+                    Grah Shanti<span class="ritual-date">28 Feb · 10:00 AM</span>
+                  </button>
+                  <img class="ritual-icon" src="images/grahShantiTimelineIcon.png" alt="" decoding="async">
+                </li>
+                <li>
+                  <button class="ritual-card" type="button" aria-controls="bandoli">
+                    Bandoli<span class="ritual-date">28 Feb · 8:30 PM</span>
+                  </button>
+                  <img class="ritual-icon" src="images/bandoliTimelineIcon.png" alt="" decoding="async">
+                </li>
+                <li>
+                  <button class="ritual-card" type="button" aria-controls="baraat-prasthan">
+                    Baraat Prasthan<span class="ritual-date">1 Mar · 6:00 AM</span>
+                  </button>
+                  <img class="ritual-icon" src="images/baraatTimelineIcon.png" alt="" decoding="async">
+                </li>
+                <li class="ritual-featured">
+                  <button class="ritual-card" type="button" aria-controls="wedding-and-pheras">
+                    <span>Wedding &amp;<br>Pheras</span><span class="ritual-date">2 Mar · 6:30 AM</span>
+                  </button>
+                  <img class="ritual-icon" src="images/pherasTimelineIcon.png" alt="" decoding="async">
+                </li>
+                <li>
+                  <button class="ritual-card" type="button" aria-controls="haldi-milan">
+                    Haldi Milan<span class="ritual-date">2 Mar · 10:00 AM</span>
+                  </button>
+                  <img class="ritual-icon" src="images/haldiTimelineIcon.png" alt="" decoding="async">
+                </li>
+                <li>
+                  <button class="ritual-card" type="button" aria-controls="preeti-bhoj">
+                    Preeti Bhoj<span class="ritual-date">2 Mar · 12:30 PM onwards</span>
+                  </button>
+                  <img class="ritual-icon" src="images/bhogTimelineIcon.png" alt="" decoding="async">
+                </li>
+              </ol>
+              <p class="ritual-closing">And so begins our forever, with a lifetime of love still to unfold.</p>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="ganesh-sthapana" aria-labelledby="ganesh-sthapana-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="ganesh-sthapana-heading" tabindex="-1">Ganesh Sthapana</h3>
+              <p class="ritual-subtitle">Where love begins with blessings</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">Before we take our first steps towards forever, we seek Lord Ganesha's blessings for a journey filled with love, harmony and happiness.</p>
+              <p class="ritual-when"><strong>Saturday, 27 February 2027</strong><br><time datetime="2027-02-27T18:30:00+05:30">6:30 PM</time></p>
+              <p>Village Gol, Rajasthan</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="grah-shanti" aria-labelledby="grah-shanti-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="grah-shanti-heading" tabindex="-1">Grah Shanti</h3>
+              <p class="ritual-subtitle">May peace find a home with us</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">With our families beside us, we pray for peace and harmony as we make room in our lives for all that we will share.</p>
+              <p class="ritual-when"><strong>Sunday, 28 February 2027</strong><br><time datetime="2027-02-28T10:00:00+05:30">10:00 AM</time></p>
+              <p>Village Gol, Rajasthan</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="bandoli" aria-labelledby="bandoli-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="bandoli-heading" tabindex="-1">Bandoli</h3>
+              <p class="ritual-subtitle">When joy takes to the streets</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">With music and loved ones around us, we celebrate the traditions that brought us here and the happiness of all that lies ahead.</p>
+              <p class="ritual-when"><strong>Sunday, 28 February 2027</strong><br><time datetime="2027-02-28T20:30:00+05:30">8:30 PM</time></p>
+              <p>Village Gol, Rajasthan</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="baraat-prasthan" aria-labelledby="baraat-prasthan-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="baraat-prasthan-heading" tabindex="-1">Baraat Prasthan</h3>
+              <p class="ritual-subtitle">One step closer to each other</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">With blessings and good wishes from home, the baraat sets out toward Sheoganj and the day our two families will celebrate together.</p>
+              <p class="ritual-when"><strong>Monday, 1 March 2027</strong><br><time datetime="2027-03-01T06:00:00+05:30">6:00 AM</time></p>
+              <p>Village Gol, Rajasthan</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="wedding-and-pheras" aria-labelledby="wedding-and-pheras-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="wedding-and-pheras-heading" tabindex="-1">Wedding &amp; Pheras</h3>
+              <p class="ritual-subtitle">Seven steps, a lifetime together</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">Around the sacred fire, we take our vows and promise to walk beside each other through the quiet days and the joyful ones.</p>
+              <p class="ritual-when"><strong>Tuesday, 2 March 2027</strong><br><time datetime="2027-03-02T06:30:00+05:30">6:30 AM</time></p>
+              <p>Sheoganj, Rajasthan</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="haldi-milan" aria-labelledby="haldi-milan-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="haldi-milan-heading" tabindex="-1">Haldi Milan</h3>
+              <p class="ritual-subtitle">A little sunshine, a lot of love</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">Surrounded by the people we love, we welcome the warmth of turmeric, the laughter of family, and their blessings for our life together.</p>
+              <p class="ritual-when"><strong>Tuesday, 2 March 2027</strong><br><time datetime="2027-03-02T10:00:00+05:30">10:00 AM</time></p>
+              <p>Venue to be confirmed</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <section class="book-page details ritual-detail" id="preeti-bhoj" aria-labelledby="preeti-bhoj-heading" hidden>
+            <div>
+              <h2>The Rituals of Forever</h2>
+              <h3 id="preeti-bhoj-heading" tabindex="-1">Preeti Bhoj</h3>
+              <p class="ritual-subtitle">Love is sweeter when shared</p>
+              <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
+              <p class="ritual-description">Please join us for a meal as we share our first celebration as a married couple and thank you for being part of our story.</p>
+              <p class="ritual-when"><strong>Tuesday, 2 March 2027</strong><br><time datetime="2027-03-02T12:30:00+05:30">12:30 PM onwards</time></p>
+              <p>Venue to be confirmed</p>
+              <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
+            </div>
+          </section>
+          <!-- END BUILT PAGES -->
+          <button class="page-corner back" id="back-corner" type="button" aria-label="Turn to previous page" aria-controls="wedding-book" hidden>←</button>
+          <button class="page-corner" id="forward-corner" type="button" aria-label="Turn to next page" aria-controls="wedding-book" hidden>→</button>
         </div>
         <p class="page-count" id="page-count" aria-live="polite"></p>
       </div>
@@ -432,18 +889,21 @@
       const book = document.getElementById('wedding-book');
       const pages = Array.from(book.querySelectorAll('.book-page'));
       const pageCount = document.getElementById('page-count');
-      const pageCorner = document.getElementById('page-corner');
+      const backCorner = document.getElementById('back-corner');
+      const forwardCorner = document.getElementById('forward-corner');
       let currentPage = 0;
       let turning = false;
       let touchStart = null;
 
       function updatePageControls() {
         pageCount.textContent = `Page ${currentPage + 1} of ${pages.length}`;
-        const isLastPage = currentPage === pages.length - 1;
-        pageCorner.dataset.direction = isLastPage ? '-1' : '1';
-        pageCorner.textContent = isLastPage ? '←' : '→';
-        pageCorner.setAttribute('aria-label', isLastPage ? 'Turn to previous page' : 'Turn to next page');
-        pageCorner.setAttribute('aria-disabled', String(turning || pages.length < 2));
+        const focused = document.activeElement;
+        backCorner.hidden = currentPage === 0;
+        forwardCorner.hidden = currentPage === pages.length - 1;
+        backCorner.setAttribute('aria-disabled', String(turning));
+        forwardCorner.setAttribute('aria-disabled', String(turning));
+        if (focused === backCorner && backCorner.hidden && !forwardCorner.hidden) forwardCorner.focus();
+        if (focused === forwardCorner && forwardCorner.hidden && !backCorner.hidden) backCorner.focus();
       }
 
       async function animatePage(page, className) {
@@ -452,14 +912,18 @@
         page.classList.remove(className);
       }
 
-      async function turnPage(direction) {
-        const target = currentPage + direction;
-        if (turning || target < 0 || target >= pages.length) return;
+      function turnPage(direction) {
+        return turnToPage(currentPage + direction);
+      }
 
+      async function turnToPage(target, focusTarget) {
+        if (turning || target < 0 || target >= pages.length || target === currentPage) return;
+
+        const forward = target > currentPage;
         turning = true;
         updatePageControls();
-        book.style.setProperty('--page-hinge', direction > 0 ? 'left center' : 'right center');
-        book.style.setProperty('--page-angle', direction > 0 ? '-83deg' : '83deg');
+        book.style.setProperty('--page-hinge', forward ? 'left center' : 'right center');
+        book.style.setProperty('--page-angle', forward ? '-83deg' : '83deg');
 
         await animatePage(pages[currentPage], 'turn-out');
         pages[currentPage].hidden = true;
@@ -469,10 +933,12 @@
 
         turning = false;
         updatePageControls();
+        focusTarget?.focus({ preventScroll: true });
       }
 
       updatePageControls();
-      pageCorner.onclick = () => turnPage(Number(pageCorner.dataset.direction));
+      backCorner.onclick = () => turnPage(-1);
+      forwardCorner.onclick = () => turnPage(1);
       document.addEventListener('keydown', event => {
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.target.isContentEditable || event.target.closest?.('input, textarea, select, [role="slider"]')) return;
@@ -500,6 +966,20 @@
       }, { passive: true });
 
       book.addEventListener('touchcancel', () => { touchStart = null; });
+
+      const ritualIndex = document.getElementById('ritual-index');
+      for (const link of book.querySelectorAll('.ritual-card, .ritual-index-link')) {
+        link.onclick = () => {
+          const destination = document.getElementById(link.getAttribute('aria-controls'));
+          if (!destination) return;
+
+          const heading = document.getElementById(destination.getAttribute('aria-labelledby'));
+          const card = destination === ritualIndex
+            ? ritualIndex.querySelector(`[aria-controls="${pages[currentPage].id}"]`)
+            : null;
+          return turnToPage(pages.indexOf(destination), card || heading);
+        };
+      }
 
       const weddingTime = new Date(document.querySelector('.save-date time').dateTime);
       const countdownUnits = ['days', 'hours', 'minutes', 'seconds'];
