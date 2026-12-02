@@ -181,6 +181,20 @@
         width: min(7cqw, 35px);
         height: 1px;
         background: #748a7770;
+        transition: transform 350ms ease-out;
+      }
+
+      .date::before {
+        transform-origin: right center;
+      }
+
+      .date::after {
+        transform-origin: left center;
+      }
+
+      .date.is-typing::before,
+      .date.is-typing::after {
+        transform: scaleX(0);
       }
 
       .details {
@@ -723,7 +737,7 @@
             <div>
               <h2 id="save-date-title">Save the Date</h2>
               <h3>Tuesday, 2 March 2027</h3>
-              <p>Wedding Muhurat · <time datetime="2027-03-02T06:30:00+05:30">6:30 AM IST</time></p>
+              <p>Wedding Muhurat · <time datetime="2027-03-02T10:00:00+05:30">10:00 AM IST</time></p>
               <p>Sheoganj, Rajasthan <a class="venue-link" href="https://maps.app.goo.gl/i37ADkK1EuxnhnXz6?g_st=aw" target="_blank" rel="noopener" aria-label="Open the Sheoganj venue in Google Maps"><span aria-hidden="true">📍</span></a></p>
               <div class="countdown-panel">
                 <h4 id="countdown-title">Counting Down to Forever</h4>
@@ -774,7 +788,7 @@
                 </li>
                 <li class="ritual-featured">
                   <button class="ritual-card" type="button" aria-controls="wedding-and-pheras">
-                    <span>Wedding &amp;<br>Pheras</span><span class="ritual-date">2 Mar · 6:30 AM</span>
+                    <span>Wedding &amp;<br>Pheras</span><span class="ritual-date">2 Mar · 10:00 AM</span>
                   </button>
                   <img class="ritual-icon" src="images/pherasTimelineIcon-web.png" loading="lazy" alt="" decoding="async">
                 </li>
@@ -843,7 +857,7 @@
               <p class="ritual-subtitle">Seven steps, a lifetime together</p>
               <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
               <p class="ritual-description">Around the sacred fire, we take our vows and promise to walk beside each other through the quiet days and the joyful ones.</p>
-              <p class="ritual-when"><strong>Tuesday, 2 March 2027</strong><br><time datetime="2027-03-02T06:30:00+05:30">6:30 AM</time></p>
+              <p class="ritual-when"><strong>Tuesday, 2 March 2027</strong><br><time datetime="2027-03-02T10:00:00+05:30">10:00 AM</time></p>
               <p>Sheoganj, Rajasthan <a class="venue-link" href="https://maps.app.goo.gl/i37ADkK1EuxnhnXz6?g_st=aw" target="_blank" rel="noopener" aria-label="Open the Sheoganj venue in Google Maps"><span aria-hidden="true">📍</span></a></p>
               <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
             </div>
@@ -856,7 +870,7 @@
               <div class="ritual-heart-divider" aria-hidden="true"><span>♥</span></div>
               <p class="ritual-description">Please join us for a meal as we share our first celebration as a married couple and thank you for being part of our story.</p>
               <p class="ritual-when"><strong>Tuesday, 2 February 2027</strong><br><time datetime="2027-02-02T12:00:00+05:30">12:00 PM onwards</time></p>
-              <p>Venue to be confirmed</p>
+              <p>Sheoganj, Rajasthan <a class="venue-link" href="https://maps.app.goo.gl/i37ADkK1EuxnhnXz6?g_st=aw" target="_blank" rel="noopener" aria-label="Open the Sheoganj venue in Google Maps"><span aria-hidden="true">📍</span></a></p>
               <button class="ritual-index-link" type="button" aria-controls="ritual-index">← Back to our journey</button>
             </div>
           </section>
@@ -1007,10 +1021,14 @@
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const letterDelay = 75;
+        const coverDate = document.querySelector('.intro .date');
         let elapsed = 0;
+        let dateStart = 0;
         const textRuns = [];
 
+        coverDate.classList.add('is-typing');
         for (const line of document.querySelectorAll('.intro .eyebrow, .intro h1, .intro .date')) {
+          if (line === coverDate) dateStart = elapsed + letterDelay;
           const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
           const nodes = [];
           while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -1040,6 +1058,7 @@
             if (count >= letters.length) remainder.remove();
           }
 
+          if (now - start >= dateStart) coverDate.classList.remove('is-typing');
           if (now - start < elapsed) requestAnimationFrame(typeAnnouncement);
         }
 
